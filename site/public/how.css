@@ -1,0 +1,85 @@
+/* How to order: one path that winds from Start to Finish, a section of the home page */
+#how { display: block; --line: 3px; --dot: 30px; --bend: 34px; --path: #d3a39f; }
+#how ::before, #how ::after { box-sizing: border-box; }
+.lead { margin-top: 10px; font-size: 19px; color: #5d5357; text-wrap: balance; }
+.path { position: relative; margin-top: 110px; }
+.how ol { display: grid; margin: 0; padding: 0 var(--bend); list-style: none; counter-reset: step; }
+.how ol > li { position: relative; padding: 40px 0 56px; counter-increment: step; }
+.how ol > li::after { content: ''; position: absolute; z-index: 0; top: 0; bottom: calc(-1 * var(--line)); border: var(--line) solid var(--path); pointer-events: none; }
+.how ol > li::before { content: ''; position: absolute; z-index: 1; left: 0; top: calc((var(--line) - var(--dot)) / 2); width: var(--dot); height: var(--dot); border: 6px solid var(--wine); border-radius: 50%; background: #fff; }
+.how ol > li:first-child::before { background: var(--wine); }
+.how ol > li > * { position: relative; z-index: 1; }
+/* one step in each row: the path bends right, then left */
+.how ol > li:nth-child(odd)::after { left: 0; right: calc(-1 * var(--bend)); border-left: 0; border-radius: 0 var(--bend) var(--bend) 0; }
+.how ol > li:nth-child(even)::after { left: calc(-1 * var(--bend)); right: 0; border-right: 0; border-radius: var(--bend) 0 0 var(--bend); }
+.how .start, .how .finish { position: absolute; color: #f1dfd9; font-size: clamp(64px, 9vw, 120px); font-weight: 500; line-height: 1; letter-spacing: -.02em; pointer-events: none; }
+.how .start { left: calc(var(--bend) - 4px); top: -1.08em; }
+.how .end { position: relative; height: 90px; margin: 0 var(--bend); border-top: var(--line) solid var(--path); }
+.how .end::after { content: ''; position: absolute; right: 0; top: calc((var(--line) + var(--dot)) / -2); width: var(--dot); height: var(--dot); border: 6px solid var(--wine); border-radius: 50%; background: #fff; }
+.how .finish { right: -4px; top: 14px; }
+.how h3 { display: block; font-size: 22px; font-weight: 500; line-height: 1.3; text-wrap: balance; }
+.how h3::before { content: counter(step, decimal-leading-zero); display: block; margin-bottom: 4px; color: var(--wine); font-size: 40px; line-height: 1.1; }
+.how li p, .how li li { margin-top: 6px; font-size: 18px; line-height: 1.5; color: #4d4347; }
+.how ul { padding-left: 20px; }
+.go { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.go a, .how summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--wine); font-size: 17px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.how li .important { margin-top: 12px; padding: 14px 16px; border-radius: 16px; background: var(--petal); color: var(--ink); }
+@media (max-width: 899px) { #how { --bend: 22px; } }
+@media (min-width: 900px) { /* three steps in each row: 1 2 3, round the bend, then 4 5 6 coming back */
+  #how { --bend: 60px; }
+  .how ol { grid-template-columns: repeat(3, 1fr); column-gap: 48px; }
+  .path { margin-top: 130px; }
+  .how ol > li { grid-row: 1; padding-bottom: 72px; }
+  .how ol > li:nth-child(n+4) { grid-row: 2; }
+  .how ol > li:nth-child(4) { grid-column: 3; } .how ol > li:nth-child(5) { grid-column: 2; } .how ol > li:nth-child(6) { grid-column: 1; }
+  .how ol > li:nth-child(1)::after, .how ol > li:nth-child(2)::after, .how ol > li:nth-child(4)::after, .how ol > li:nth-child(5)::after { left: 0; right: -48px; bottom: auto; border-width: var(--line) 0 0; border-radius: 0; }
+  .how ol > li:nth-child(4)::after { right: 0; }
+  .how ol > li:nth-child(5)::after { left: -48px; }
+}
+/* The order button in the 3D builder */
+#panel #order-own { min-height: 48px; border-radius: 24px; font-size: 17px; }
+@media (min-aspect-ratio: 1/1) { #panel #order-own { justify-self: end; width: 280px; } }
+/* The 3D builder is just for fun: say so */
+#panel .promise { padding: 10px 14px; border-radius: 16px; background: var(--petal); font-size: 16px; }
+#panel .promise b { font-weight: 500; font-size: inherit; }
+#panel .promise a { display: inline-block; padding: 4px 0; color: var(--wine); font-weight: 500; text-underline-offset: 4px; }
+
+/* Choosing the cake shop */
+.shops { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.choices .shops label { position: relative; display: block; margin: 0; font-size: 16px; }
+.choices .shops input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.shops span:not(.wrong) { display: grid; place-items: center; min-height: 48px; border: 1px solid #a98790; border-radius: 14px; background: #fff; font-weight: 500; text-align: center; }
+.shops input:checked + span { border-color: var(--wine); background: var(--wine); color: #fff; }
+.shops input:focus-visible + span { outline: 3px solid var(--wine); outline-offset: 2px; }
+.shops [aria-invalid] + span { border: 2px solid #b3142e; }
+
+/* TikTok videos: side by side on a computer, slide sideways on a phone */
+#videos { display: block; }
+#videos ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 28px 0 0; padding: 0; list-style: none; }
+.clip { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 20px; overflow: hidden; background: var(--petal); cursor: pointer; }
+.clip video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
+.clip::after { content: '\25B6\FE0E'; position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 60px; height: 60px; padding-left: 4px; border-radius: 50%; background: rgb(255 255 255 / .9); color: var(--wine); font-size: 24px; }
+.clip.playing::after { opacity: 0; }
+#videos a { display: flex; align-items: center; min-height: 44px; margin-top: 6px; color: var(--ink); font-size: 17px; line-height: 1.3; text-underline-offset: 4px; }
+@media (max-width: 899px) {
+  #videos ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(70vw, 280px); margin-inline: calc(-1 * clamp(20px, 6vw, 96px)); padding-inline: clamp(20px, 6vw, 96px); scroll-padding-inline: clamp(20px, 6vw, 96px); overflow-x: auto; scroll-snap-type: x mandatory; }
+  #videos li { scroll-snap-align: start; }
+}
+
+/* Phones: big enough to tap, and nothing off the side on small ones */
+#panel .promise a { display: inline; padding: 12px 0; } /* taller to tap, without pushing the lines apart */
+.name { min-height: 44px; }
+@media (max-width: 359px) {
+  header { padding-inline: 12px; } .logo { font-size: 19px; } header nav { gap: 10px; } header nav a { font-size: 15px; }
+  #panel #looks { flex: 1; } #panel #looks button { flex: 1; padding: 0 8px; }
+  #panel .actions button { padding: 0 11px; } #panel .actions { gap: 6px; } #speed { display: none; }
+}
+/* Short phones: a smaller panel that scrolls inside, so the flowers always have room */
+@media (max-width: 899px) and (max-height: 760px) and (orientation: portrait) {
+  #panel { max-height: calc(100dvh - 330px); overflow: hidden auto; grid-auto-rows: max-content; padding-top: 10px; gap: 6px; } #panel .flower img { width: 40px; height: 40px; }
+  #panel .promise { font-size: 15px; line-height: 1.35; padding: 8px 12px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  #create { flex-direction: row; justify-content: space-between; align-items: stretch; }
+  #create .above { width: 46%; align-self: flex-end; } #panel { width: 54%; box-sizing: border-box; margin-top: 60px; padding-inline: 18px; border-radius: 26px 0 0 0; overflow: hidden auto; grid-auto-rows: max-content; align-content: start; } #panel #tray { margin-inline: -18px; padding-inline: 18px; } #panel .promise { font-size: 15px; }
+}

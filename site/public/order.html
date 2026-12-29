@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your order - Aida Florist</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=WindSong:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="order.css">
+</head>
+<body class="on-white order">
+<header>
+  <a class="logo" href="index.html">aida<b>florist.</b></a>
+  <nav><a href="index.html#occasions">Occasions</a><a href="index.html#create">Make your own</a><a class="wide-only" href="index.html#how" target="_blank">How to order</a><a class="me" href="index.html#account" aria-label="My account"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.6-4.200 3.500-6.300 7.500-6.300s6.900 2.100 7.500 6.300"/></svg></a></nav>
+</header>
+<main>
+  <h1>Your order</h1>
+  <div id="trouble" class="trouble" role="alert" hidden><p id="trouble-text"></p><a class="button" id="trouble-link" href="index.html#occasions">Choose flowers</a></div>
+
+  <div id="sent" class="panel" hidden>
+    <h2>Did you press send in WhatsApp?</h2>
+    <p>Your order <b id="sent-id"></b> reaches us only after you press send there.</p>
+    <p id="sent-points" hidden></p>
+    <p class="buttons"><a class="button" id="again">Open WhatsApp again</a><button type="button" class="soft" id="edit">Change my order</button><button type="button" class="soft" id="fresh">Start a new order</button></p>
+  </div>
+
+  <form id="form" novalidate hidden>
+    <div id="item"></div>
+
+    <fieldset>
+      <legend>Sender</legend>
+      <label>Your name <input name="sender.name" autocomplete="name" maxlength="80"></label>
+      <label>Your phone number <input name="sender.phone" type="tel" autocomplete="tel" maxlength="25" placeholder="012-345 6789"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Receiver</legend>
+      <label>Receiver's name <input name="receiver.name" autocomplete="off" maxlength="80"></label>
+      <label>Receiver's phone number <input name="receiver.phone" type="tel" autocomplete="off" maxlength="25" placeholder="012-345 6789"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Location</legend>
+      <label>Full address <small>With the unit, floor, block or building name</small><textarea name="address" rows="3" maxlength="400" autocomplete="off"></textarea></label>
+      <label class="short">Postcode <input name="postcode" inputmode="numeric" maxlength="5" autocomplete="off"></label>
+      <label>Google Maps or Waze link <input name="mapLink" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="1500" autocomplete="off" placeholder="https://maps.app.goo.gl/..."></label>
+      <details><summary>How do I get the map link?</summary><p><b>Google Maps:</b> find the place, tap Share, then Copy link.</p><p><b>Waze:</b> find the place, tap Share or Send, then copy the link.</p></details>
+      <label>How to find it, if it helps <input name="findNote" maxlength="300" autocomplete="off" placeholder="Guardhouse, lobby B"></label>
+      <label>Delivery date <input name="date" type="date"></label>
+      <div class="choices times">
+        <span id="time-title">Delivery time</span>
+        <div class="shops" role="radiogroup" aria-labelledby="time-title" aria-describedby="time-note">
+          <label><input type="radio" name="time" value="day"><span>Before 4 PM</span></label>
+          <label><input type="radio" name="time" value="peak"><span>4 PM to 9 PM <small>Extra charge</small></span></label>
+        </div>
+        <p id="time-note">4 PM to 9 PM is peak hour, so there is an extra charge. We tell you how much on WhatsApp before you pay.</p>
+      </div>
+    </fieldset>
+    <fieldset id="add-ons">
+      <legend>Add a drink or cake?</legend>
+      <p>Drinks are from ZUS Coffee. Cakes are from ZUS or Secret Recipe. Write 3 choices. You get 1, and the others are backups if it is sold out.</p>
+      <div data-extra="drink"></div>
+      <div data-extra="cake"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Wish card</legend>
+      <label>Your message, if you want a card <textarea name="wish" rows="5" maxlength="2000"></textarea></label>
+      <p id="words" role="status"></p>
+    </fieldset>
+    <fieldset id="points" hidden></fieldset>
+    <fieldset>
+      <legend>Price</legend>
+      <dl id="prices"></dl>
+      <p>We confirm the wrap and final price on WhatsApp, then send you a DuitNow QR. You pay once.</p>
+    </fieldset>
+    <p id="problem" role="alert"></p>
+    <button class="button" id="send">Send order</button>
+    <p class="private">WhatsApp opens with your order written for you. Press send there. The shop also gets a copy by email.</p>
+  </form>
+  <pre id="preview" hidden></pre>
+</main>
+<script type="module" src="js/order-page.js"></script>
+</body>
+</html>

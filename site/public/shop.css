@@ -1,0 +1,31 @@
+/* The ready-made flowers page (shop.html), on top of style.css */
+html:has(.shop) { scroll-snap-type: none; }
+.shop { background: #fff; color: #1b1517; }
+.shop main { padding: clamp(100px, 15vh, 150px) clamp(20px, 6vw, 96px) 64px; }
+.shop h1 { font-size: clamp(32px, 5vw, 64px); font-weight: 500; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+#shop-text { margin-top: 10px; max-width: 32em; font-size: 18px; color: #5d5357; }
+#types { display: inline-flex; margin-top: 24px; padding: 3px; border-radius: 26px; background: var(--petal); }
+#types button { min-height: 46px; padding: 0 28px; border: 0; border-radius: 23px; background: none; color: var(--ink); font: 500 16px Jost, "Segoe UI", sans-serif; cursor: pointer; }
+#types [aria-pressed=true] { background: var(--wine); color: #fff; }
+#products { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 36px 24px; margin-top: 28px; padding: 0; }
+.photo { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; background: var(--petal); }
+.photo.missing { display: grid; }
+#products .row { margin-top: 12px; } #products span { font-size: 17px; color: #5d5357; }
+.shop button.buy, #buy-close { min-height: 46px; padding: 0 28px; border: 0; border-radius: 23px; background: var(--wine); color: #fff; font: 500 16px Jost, "Segoe UI", sans-serif; cursor: pointer; }
+.own { margin-top: 48px; font-size: 17px; color: #5d5357; }
+.own a { display: inline-block; padding: 10px 0; color: var(--wine); font-weight: 500; text-underline-offset: 4px; }
+#buy { width: min(100vw - 32px, 460px); max-height: 88dvh; margin: auto; padding: 24px; border: 0; border-radius: 26px; background: var(--cream); color: var(--ink); overflow: auto; }
+#buy[open] { display: grid; gap: 14px; }
+#buy::backdrop { background: rgb(67 32 42 / .66); }
+#buy h2 { font-size: 24px; }
+#buy pre { padding: 14px 16px; border-radius: 16px; background: var(--petal); font: inherit; font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+#buy .actions { justify-content: flex-end; }
+#buy-close { background: var(--petal); color: var(--ink); }
+#buy .button { min-height: 46px; }
+@media (max-width: 600px) { #types { display: flex; } #types button { flex: 1; padding: 0 12px; } }
+@media (max-height: 560px) { .shop h2 { display: block; } }
+#products li { position: relative; }
+.sample { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 12px; background: #fff; color: var(--ink); font-size: 13px; }
+.own + .own { margin-top: 0; }
+.shop button.buy:disabled { background: #efebe6; color: #6b6163; cursor: default; }
+#trouble { margin-top: 24px; font-size: 18px; } #trouble button { margin-top: 12px; }

@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aida Florist, Shah Alam</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Jost:wght@300;400;500&family=WindSong:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="how.css">
+<link rel="stylesheet" href="couple.css">
+<link rel="stylesheet" href="account.css">
+<link rel="stylesheet" href="custom.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.js",
+  "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="view" aria-label="3D flower gift box. Swipe sideways to turn it."></canvas>
+
+<header>
+  <a class="logo" href="#home">aida<b>florist.</b></a>
+  <nav><a href="#home">Home</a><a href="#create">Create yours</a><a href="#occasions">Occasions</a><a href="#reviews">Reviews</a><a href="#how">How to order</a><a class="me" href="#account" aria-label="My account"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.6-4.200 3.500-6.300 7.500-6.300s6.900 2.100 7.500 6.300"/></svg></a></nav>
+</header>
+
+<main>
+  <section id="home">
+    <div class="words">
+      <h1><span>Send a little</span> <em>Love</em></h1>
+      <p>Fresh flowers and a favourite drink, made by hand in Shah Alam.</p>
+      <a class="button" href="#create">Create your own</a>
+    </div>
+  </section>
+
+  <section id="create" aria-label="Create your own">
+    <div class="above">
+      <p id="hint" role="status"></p>
+      <div id="tools" hidden>
+        <button data-act="colour">Change colour</button>
+        <button data-act="remove">Remove</button>
+      </div>
+    </div>
+    <div id="panel">
+      <div class="row">
+        <h2 id="builder-title">Choose your flowers</h2>
+        <div id="looks" role="group" aria-label="Gift style">
+          <button data-look="box" aria-pressed="true">Cup holder</button>
+          <button data-look="bouquet" aria-pressed="false">Bouquet</button>
+        </div>
+      </div>
+      <div id="tray" aria-label="Flowers"></div>
+      <div class="row">
+        <div><b id="total">RM0</b><small id="count"></small></div>
+        <div class="actions">
+          <button id="extras-open">Drink & cake</button>
+          <button id="card-open">Write card</button>
+        </div>
+      </div>
+      <button id="order-own" class="main" hidden>Order these flowers</button>
+      <p class="promise"><b>This one is just for you to play with.</b> You can't order it yet. Maybe in the future we will try to make it happen. Enjoy! <a href="#occasions">See flowers you can order</a></p>
+      <div class="row note"><span><button id="clear">Clear</button><button id="sample">Show sample</button></span><small>Test prices. <span id="speed"></span></small></div>
+    </div>
+  </section>
+
+  <section id="occasions" aria-label="Occasions">
+    <div class="stay">
+      <div class="dots" aria-hidden="true"></div>
+      <div class="pictures"></div>
+      <ul></ul>
+    </div>
+  </section>
+
+  <section id="custom" class="sheet" aria-label="Tell us your budget">
+    <div>
+      <h2>Tell us your budget</h2>
+      <p class="lead">Share your budget and ideas. Our florist will plan the flowers with you on WhatsApp.</p>
+    </div>
+    <form id="custom-form" novalidate>
+      <fieldset><legend>Your budget</legend><div class="picks" id="budgets"></div>
+        <label id="other-box" hidden>Your amount in RM <input name="other" inputmode="decimal" maxlength="10" autocomplete="off" placeholder="120"></label></fieldset>
+      <fieldset><legend>What is it for? <small>If you like</small></legend><div class="picks" id="reasons"></div></fieldset>
+      <fieldset><legend>Gift style <small>If you like</small></legend><div class="picks" id="styles"></div></fieldset>
+      <label>Your ideas <small>Flowers, colours, or who it is for</small><textarea name="ideas" rows="4" placeholder="Pink and white, she loves lilies"></textarea></label>
+      <label>When do you need it? <small>If you know the date</small><input name="date" type="date"></label>
+      <p id="custom-problem" role="alert"></p>
+      <button class="button">Chat with our florist</button>
+      <p class="after" id="custom-note">WhatsApp opens with your details written. Press send there. You can send us a picture there too.</p>
+    </form>
+  </section>
+
+  <section id="how" class="sheet how">
+    <div>
+      <h2>How to order</h2>
+      <p class="lead">Choose on this website, then send your order to us on WhatsApp.</p>
+    </div>
+    <div class="path">
+      <button class="start" aria-label="Start: watch the flowers go from order to delivery">Start<i aria-hidden="true"></i></button>
+    <ol>
+      <li>
+        <h3>Choose your flowers</h3>
+        <p>Pick a ready-made one and tap Buy.</p>
+        <p class="go"><a href="#occasions">See ready-made flowers</a></p>
+      </li>
+      <li>
+        <h3>Tell us where to deliver</h3>
+        <p>Have these ready:</p>
+        <ul>
+          <li>Your name and phone number</li>
+          <li>The receiver's name and phone number</li>
+          <li>Full address, with the unit, floor or block</li>
+          <li>Google Maps or Waze link</li>
+          <li>Delivery date, and before 4 PM or 4 PM to 9 PM (peak hour, extra charge)</li>
+        </ul>
+        <details>
+          <summary>How do I get the map link?</summary>
+          <p><b>Google Maps:</b> find the place, tap Share, then Copy link.</p>
+          <p><b>Waze:</b> find the place, tap Share or Send, then copy the link.</p>
+          <p>Then paste it in the order form.</p>
+        </details>
+      </li>
+      <li>
+        <h3>Add a drink or cake, if you want</h3>
+        <p>Drinks are from ZUS. For cake, choose ZUS or Secret Recipe. Write 3 choices and you get 1. The other 2 are backups in case your first choice is sold out.</p>
+      </li>
+      <li>
+        <h3>Write your wish card</h3>
+        <p>Type your message in the form. The first 50 words are free.</p>
+      </li>
+      <li>
+        <h3>Check the price and send</h3>
+        <p>You see every price first. Tap <b>Send order</b> and WhatsApp opens with your order already written.</p>
+        <p class="important"><b>Press send in WhatsApp.</b> We only get your order after you press it.</p>
+      </li>
+      <li>
+        <h3>Pay once, then see your flowers</h3>
+        <p>We reply with the wrap details, the final price and a DuitNow QR code.</p>
+        <p>When your flowers are ready, we send you a photo on WhatsApp.</p>
+      </li>
+    </ol>
+      <div class="end"><span class="finish" aria-hidden="true">Finish</span>
+      <svg class="couple" viewBox="0 0 400 320" role="img" aria-label="He gives her a bouquet. She smells the flowers and they smile at each other."></svg></div>
+    </div>
+  </section>
+  <section id="account" class="sheet" aria-label="My account">
+    <p id="wait" role="status">Loading...</p>
+
+    <div id="door" hidden>
+      <div>
+        <h2>My account</h2>
+        <p class="lead" id="offer"></p>
+      </div>
+      <div>
+      <div class="tabs" role="group" aria-label="Log in or sign up"><button type="button" data-show="login" aria-pressed="true">Log in</button><button type="button" data-show="signup" aria-pressed="false">Sign up</button></div>
+
+      <form id="login" data-send="login" novalidate>
+        <fieldset><legend class="hide">Log in</legend>
+          <label>Phone number or email <input name="who" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120"></label>
+          <label>Password <input name="password" type="password" autocomplete="current-password" maxlength="200"></label>
+        </fieldset>
+        <p class="problem" role="alert"></p>
+        <button class="button big">Log in</button>
+        <button type="button" class="link" data-show="reset">Forgot your password?</button>
+      </form>
+
+      <form id="signup" data-send="signup" novalidate hidden>
+        <fieldset><legend class="hide">Sign up</legend>
+          <label>Your name <input name="name" autocomplete="name" maxlength="80"></label>
+          <label>Phone number <small>The one you use for WhatsApp</small><input name="phone" type="tel" autocomplete="username" maxlength="25" placeholder="012-345 6789"></label>
+          <label>Email <small>If you want to log in with it</small><input name="email" type="email" autocomplete="email" maxlength="120" placeholder="name@email.com"></label>
+          <label>Password <small>At least 8 letters or numbers</small><input name="password" type="password" autocomplete="new-password" maxlength="200"></label>
+        </fieldset>
+        <details><summary>What do you keep about me?</summary><p>Your name, phone number, email and birthday if you add them, points, and a short list of your orders: the flowers, date and price. We don't keep the receiver's details or your wish in your account.</p><p>Only you and the shop can see it. You can delete your account at any time.</p></details>
+        <p class="problem" role="alert"></p>
+        <button class="button big">Sign up</button>
+      </form>
+
+      <form id="reset" data-send="reset" novalidate hidden>
+        <h3>Forgot your password?</h3>
+        <p>1. Ask us for a code on WhatsApp, from the phone number of your account.</p>
+        <p><a class="soft" id="ask" target="_blank" rel="noopener">Ask for a code</a></p>
+        <p>2. Write the code here and choose a new password.</p>
+        <fieldset><legend class="hide">New password</legend>
+          <label>Phone number <input name="phone" type="tel" autocomplete="username" maxlength="25" placeholder="012-345 6789"></label>
+          <label>Code <input name="code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="12"></label>
+          <label>New password <small>At least 8 letters or numbers</small><input name="next" type="password" autocomplete="new-password" maxlength="200"></label>
+        </fieldset>
+        <p class="problem" role="alert"></p>
+        <button class="button big">Save new password</button>
+        <button type="button" class="link" data-show="login">Back to log in</button>
+      </form>
+      </div>
+    </div>
+
+    <div id="mine" hidden>
+      <div>
+      <h2 id="hello"></h2>
+      <div class="points">
+        <p id="level"></p>
+        <p id="number"></p>
+        <div id="stamps" aria-hidden="true"></div>
+        <p id="reward"></p>
+      </div>
+      <p id="climb"></p>
+      <p><a class="button big" href="#occasions">Order flowers</a></p>
+      </div>
+      <div>
+      <h3>Your orders</h3>
+      <ul id="orders"></ul>
+      <div id="changes-box" hidden><h3>Points from the shop</h3><ul id="changes"></ul></div>
+
+      <h3>Your details</h3>
+      <form id="details" novalidate>
+        <fieldset><legend class="hide">Your details</legend>
+          <label>Your name <input name="name" autocomplete="name" maxlength="80"></label>
+          <label>Email <small>You can log in with it</small><input name="email" type="email" autocomplete="email" maxlength="120" placeholder="name@email.com"></label>
+          <div class="pair"><label>Birthday month <select name="month"></select></label><label>Day <select name="day"></select></label></div>
+        </fieldset>
+        <p class="problem" role="alert"></p>
+        <button class="soft">Save details</button>
+      </form>
+      <details><summary>Change password</summary>
+        <form id="password" novalidate>
+          <fieldset><legend class="hide">Change password</legend>
+            <label>Current password <input name="current" type="password" autocomplete="current-password" maxlength="200"></label>
+            <label>New password <small>At least 8 letters or numbers</small><input name="next" type="password" autocomplete="new-password" maxlength="200"></label>
+          </fieldset>
+          <p class="problem" role="alert"></p>
+          <button class="soft">Change password</button>
+        </form>
+      </details>
+      <details><summary>Delete my account</summary>
+        <form id="close" novalidate>
+          <p>This deletes your account, your points and your order list. You can't get them back.</p>
+          <fieldset><legend class="hide">Delete my account</legend><label>Your password <input name="password" type="password" autocomplete="current-password" maxlength="200"></label></fieldset>
+          <p class="problem" role="alert"></p>
+          <button class="soft">Delete my account</button>
+        </form>
+      </details>
+      <p><button type="button" class="link" id="logout">Log out</button></p>
+      </div>
+    </div>
+  </section>
+  <section id="reviews" class="sheet">
+    <div class="rating">
+      <h2>What customers say</h2>
+      <p><b>5.0</b> <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></p>
+      <p>From 13 reviews on Google.</p>
+      <a class="button" href="https://www.google.com/maps/search/?api=1&query=Aida+Florist+Seksyen+2+Shah+Alam" target="_blank" rel="noopener">Read them on Google</a>
+    </div>
+    <ul>
+      <li>A real customer review goes here.</li>
+      <li>A real customer review goes here.</li>
+      <li>A real customer review goes here.</li>
+    </ul>
+  </section>
+
+  <section id="videos" class="sheet">
+    <h2>Our flowers on TikTok</h2>
+    <ul tabindex="0" aria-label="TikTok videos">
+      <li>
+        <button class="clip" aria-label="Play video: Hand bouquet with lilies and red roses"><video src="videos/hand-bouquet.mp4" poster="videos/hand-bouquet.jpg" width="480" height="854" muted loop playsinline preload="none"></video></button>
+        <a href="https://www.tiktok.com/@aidanor1/video/7723458802388978964" target="_blank" rel="noopener">Hand bouquet with lilies and red roses</a>
+      </li>
+      <li>
+        <button class="clip" aria-label="Play video: Graduation bear bouquets"><video src="videos/graduation-bears.mp4" poster="videos/graduation-bears.jpg" width="480" height="854" muted loop playsinline preload="none"></video></button>
+        <a href="https://www.tiktok.com/@aidanor1/video/7709024692224429333" target="_blank" rel="noopener">Graduation bear bouquets</a>
+      </li>
+      <li>
+        <button class="clip" aria-label="Play video: Pink rose bouquets"><video src="videos/pink-bouquets.mp4" poster="videos/pink-bouquets.jpg" width="480" height="854" muted loop playsinline preload="none"></video></button>
+        <a href="https://www.tiktok.com/@aidanor1/video/7715793570225081621" target="_blank" rel="noopener">Pink rose bouquets</a>
+      </li>
+      <li>
+        <button class="clip" aria-label="Play video: Bouquets for the Nona Award 2026"><video src="videos/award-bouquets.mp4" poster="videos/award-bouquets.jpg" width="480" height="854" muted loop playsinline preload="none"></video></button>
+        <a href="https://www.tiktok.com/@aidanor1/video/7709484852378193173" target="_blank" rel="noopener">Bouquets for the Nona Award 2026</a>
+      </li>
+      <li>
+        <button class="clip" aria-label="Play video: Fresh pink roses"><video src="videos/pink-roses.mp4" poster="videos/pink-roses.jpg" width="480" height="854" muted loop playsinline preload="none"></video></button>
+        <a href="https://www.tiktok.com/@aidanor1/video/7710847916063083796" target="_blank" rel="noopener">Fresh pink roses</a>
+      </li>
+    </ul>
+  </section>
+
+  <section id="social" class="sheet">
+    <h2>See today's flowers</h2>
+    <a href="https://www.instagram.com/aidafloristshahalam/" target="_blank" rel="noopener"><b>Instagram</b><span>@aidafloristshahalam</span></a>
+    <a href="https://www.tiktok.com/@aidanor1" target="_blank" rel="noopener"><b>TikTok</b><span>@aidanor1</span></a>
+    <a href="https://www.facebook.com/aidaflorists/" target="_blank" rel="noopener"><b>Facebook</b><span>aidaflorists</span></a>
+  </section>
+</main>
+
+<dialog id="card" aria-label="Write your wish card">
+  <div class="paper"><textarea maxlength="900" spellcheck="false" aria-label="Your wish" placeholder="Write your wish here"></textarea></div>
+  <div class="card-bar"><span id="card-count" role="status"></span><button id="card-done">Done</button></div>
+</dialog>
+<dialog id="extras" aria-labelledby="extras-title">
+  <form novalidate>
+    <h2 id="extras-title">Add a drink or cake?</h2>
+    <p>Drinks are from ZUS Coffee. Write 3 choices, so we can use the next one if your favourite is sold out.</p>
+    <fieldset data-extra="drink">
+      <label class="switch"><span>Drink <small>RM14</small></span><input type="checkbox" role="switch"></label>
+      <div class="choices">
+        <label>1st choice<input type="text" maxlength="60" autocomplete="off" placeholder="Iced Spanish Latte"></label>
+        <label>2nd choice<input type="text" maxlength="60" autocomplete="off"></label>
+        <label>3rd choice<input type="text" maxlength="60" autocomplete="off"></label>
+      </div>
+    </fieldset>
+    <fieldset data-extra="cake">
+      <label class="switch"><span>Cake <small>RM16</small></span><input type="checkbox" role="switch"></label>
+      <div class="choices">
+        <div class="shops" role="radiogroup" aria-label="Cake shop">
+          <label><input type="radio" name="cakeShop" value="zus"><span>ZUS Coffee</span></label>
+          <label><input type="radio" name="cakeShop" value="secret-recipe"><span>Secret Recipe</span></label>
+        </div>
+        <label>1st choice<input type="text" maxlength="60" autocomplete="off"></label>
+        <label>2nd choice<input type="text" maxlength="60" autocomplete="off"></label>
+        <label>3rd choice<input type="text" maxlength="60" autocomplete="off"></label>
+      </div>
+    </fieldset>
+    <p id="extras-error" role="alert"></p>
+    <div class="actions"><button type="button" id="extras-cancel">Cancel</button><button class="main">Save</button></div>
+  </form>
+</dialog>
+<img id="ghost" alt="" hidden>
+<script type="module" src="occasions.js"></script>
+<script type="module" src="js/couple.js"></script>
+<script type="module" src="js/videos.js"></script>
+<script type="module" src="main.js"></script>
+<script type="module" src="js/account.js"></script>
+<script type="module" src="js/custom.js"></script>
+</body>
+</html>

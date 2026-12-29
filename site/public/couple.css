@@ -1,0 +1,12 @@
+/* The couple in How to order. js/people.js draws them, js/couple.js moves them. */
+#how .end { height: auto; min-height: 150px; padding-top: 40px; }
+.couple { display: block; width: min(100%, 460px); aspect-ratio: 400 / 320; margin: 0 auto; overflow: visible; transform: scaleX(-1); /* he comes in from the Finish side */ }
+@media (min-width: 900px) { .couple { margin: 0 0 0 calc(50% - 230px); } }
+@media (max-width: 899px) { #how .end { padding-top: 96px; } }
+.how button.start { display: flex; align-items: center; gap: 14px; padding: 0; border: 0; background: none; font-family: inherit; pointer-events: auto; cursor: pointer; z-index: 1; }
+.start i { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--wine); }
+.start i::before { content: ''; margin-left: 4px; border: solid transparent; border-width: 9px 0 9px 15px; border-left-color: #fff; }
+.walker { position: absolute; z-index: 2; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+.walker.resting { pointer-events: auto; cursor: pointer; }
+.how ol > li::before { transition: background .3s; } .how ol > li.passed::before { background: var(--wine); }
+#how .path { margin-top: 142px; } @media (min-width: 900px) { #how .path { margin-top: 172px; } } /* room for him to stand at Start */

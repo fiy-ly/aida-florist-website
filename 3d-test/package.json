@@ -1,0 +1,12 @@
+{
+  "name": "aida-3d-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "phone": "node serve.mjs --phone"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  }
+}

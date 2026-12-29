@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aida Florist - 3D test</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Jost:wght@300;400;500&family=WindSong:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="view" aria-label="3D flower gift box. Swipe sideways to turn it."></canvas>
+
+<header>
+  <a class="logo" href="#home">aida<b>florist.</b></a>
+  <nav><a href="#home">Home</a><a href="#create">Create yours</a><a href="#occasions">Occasions</a><a href="#reviews">Reviews</a><a href="how-to-order.html">How to order</a></nav>
+</header>
+
+<main>
+  <section id="home">
+    <div class="words">
+      <h1><span>Send a little</span> <em>Love</em></h1>
+      <p>Fresh flowers and a favourite drink, made by hand in Shah Alam.</p>
+      <a class="button" href="#create">Create your own</a>
+    </div>
+  </section>
+
+  <section id="create" aria-label="Create your own">
+    <div class="above">
+      <p id="hint" role="status"></p>
+      <div id="tools" hidden>
+        <button data-act="colour">Change colour</button>
+        <button data-act="remove">Remove</button>
+      </div>
+    </div>
+    <div id="panel">
+      <div class="row">
+        <h2 id="builder-title">Choose your flowers</h2>
+        <div id="looks" role="group" aria-label="Gift style">
+          <button data-look="box" aria-pressed="true">Cup holder</button>
+          <button data-look="bouquet" aria-pressed="false">Bouquet</button>
+        </div>
+      </div>
+      <div id="tray" aria-label="Flowers"></div>
+      <div class="row">
+        <div><b id="total">RM0</b><small id="count"></small></div>
+        <div class="actions">
+          <button id="extras-open">Drink & cake</button>
+          <button id="card-open">Write card</button>
+        </div>
+      </div>
+      <p class="promise">After you order, we confirm the wrap and send you the final photo on WhatsApp.</p>
+      <div class="row note"><span><button id="clear">Clear</button><button id="sample">Show sample</button></span><small>Test prices. <span id="speed"></span></small></div>
+    </div>
+  </section>
+
+  <section id="occasions" aria-label="Occasions">
+    <div class="stay">
+      <div class="dots" aria-hidden="true"></div>
+      <div class="pictures"></div>
+      <ul></ul>
+    </div>
+  </section>
+
+  <section id="reviews" class="sheet">
+    <div class="rating">
+      <h2>What customers say</h2>
+      <p><b>5.0</b> <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></p>
+      <p>From 13 reviews on Google.</p>
+      <a class="button" href="https://www.google.com/maps/search/?api=1&query=Aida+Florist+Seksyen+2+Shah+Alam" target="_blank" rel="noopener">Read them on Google</a>
+    </div>
+    <ul>
+      <li>A real customer review goes here.</li>
+      <li>A real customer review goes here.</li>
+      <li>A real customer review goes here.</li>
+    </ul>
+  </section>
+
+  <section id="social" class="sheet">
+    <h2>See today's flowers</h2>
+    <a href="https://www.instagram.com/aidafloristshahalam/" target="_blank" rel="noopener"><b>Instagram</b><span>@aidafloristshahalam</span></a>
+    <a href="https://www.tiktok.com/@aidanor1" target="_blank" rel="noopener"><b>TikTok</b><span>@aidanor1</span></a>
+    <a href="https://www.facebook.com/aidaflorists/" target="_blank" rel="noopener"><b>Facebook</b><span>aidaflorists</span></a>
+  </section>
+</main>
+
+<dialog id="card" aria-label="Write your wish card">
+  <div class="paper"><textarea maxlength="900" spellcheck="false" aria-label="Your wish" placeholder="Write your wish here"></textarea></div>
+  <div class="card-bar"><span id="card-count" role="status"></span><button id="card-done">Done</button></div>
+</dialog>
+<dialog id="extras" aria-labelledby="extras-title">
+  <form novalidate>
+    <h2 id="extras-title">Add a drink or cake?</h2>
+    <p>From ZUS Coffee. Write 3 choices, so we can use the next one if your favourite is sold out.</p>
+    <fieldset data-extra="drink">
+      <label class="switch"><span>Drink <small>RM14</small></span><input type="checkbox" role="switch"></label>
+      <div class="choices">
+        <label>1st choice<input type="text" maxlength="60" autocomplete="off" placeholder="Iced Spanish Latte"></label>
+        <label>2nd choice<input type="text" maxlength="60" autocomplete="off"></label>
+        <label>3rd choice<input type="text" maxlength="60" autocomplete="off"></label>
+      </div>
+    </fieldset>
+    <fieldset data-extra="cake">
+      <label class="switch"><span>Cake <small>RM16</small></span><input type="checkbox" role="switch"></label>
+      <div class="choices">
+        <label>1st choice<input type="text" maxlength="60" autocomplete="off"></label>
+        <label>2nd choice<input type="text" maxlength="60" autocomplete="off"></label>
+        <label>3rd choice<input type="text" maxlength="60" autocomplete="off"></label>
+      </div>
+    </fieldset>
+    <p id="extras-error" role="alert"></p>
+    <div class="actions"><button type="button" id="extras-cancel">Cancel</button><button class="main">Save</button></div>
+  </form>
+</dialog>
+<img id="ghost" alt="" hidden>
+<script type="module" src="occasions.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

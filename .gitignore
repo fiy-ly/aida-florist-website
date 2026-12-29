@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+
+# Customer database and secret keys: never upload
+.data/
+*.db
+*.db-*
+
+# Local editor settings
+.claude/
+
+# Other shops' photos, for testing on this computer only
+3d-test/photos/mock-*
+site/samples.json

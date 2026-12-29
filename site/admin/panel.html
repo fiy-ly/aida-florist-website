@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+  <title>Shop admin</title><link rel="stylesheet" href="admin.css"><script type="module" src="panel.js"></script><script type="module" src="members.js"></script>
+</head>
+<body>
+  <header><h1>Shop admin</h1><button type="button" class="quiet" id="logout">Sign out</button></header>
+  <main id="panel" hidden>
+    <section aria-labelledby="h-wait">
+      <h2 id="h-wait">Members' orders to confirm</h2>
+      <p>After a member pays, write the amount and press Confirm. They get 1 point for every RM1. Check that the order is really in your WhatsApp first.</p>
+      <div id="waiting"></div>
+    </section>
+    <section aria-labelledby="h-me">
+      <h2 id="h-me">Members</h2>
+      <label>Find by name, phone or email <input id="find-member" type="search" autocomplete="off"></label>
+      <p class="hint" id="member-count" role="status"></p>
+      <div id="members"></div>
+    </section>
+    <section aria-labelledby="h-pt">
+      <h2 id="h-pt">Points and levels</h2>
+      <form id="rewards"></form>
+    </section>
+    <section aria-labelledby="h-wa">
+      <h2 id="h-wa">Shop WhatsApp</h2>
+      <p><b>Every order goes to this number.</b> Use the shop's WhatsApp, not your own.</p>
+      <label>WhatsApp number <input id="whatsapp" type="tel" autocomplete="off" placeholder="012-345 6789"></label>
+      <button type="button" class="quiet" id="test-wa">Send a test order</button>
+      <p class="hint" id="wa-hint"></p>
+    </section>
+    <section aria-labelledby="h-em">
+      <h2 id="h-em">Order emails</h2>
+      <p>Every order is also sent to this email, as a backup to WhatsApp. Customers can't see it.</p>
+      <form id="email-form">
+        <label>Your email <input id="email" type="email" autocomplete="email" maxlength="200" placeholder="name@example.com"></label>
+        <button class="quiet">Save email</button> <button type="button" class="quiet" id="test-email" disabled>Send a test email</button>
+        <p class="hint" id="email-hint" role="status"></p>
+      </form>
+    </section>
+    <section aria-labelledby="h-fl">
+      <h2 id="h-fl">Flowers</h2>
+      <p>The Available switch saves straight away.</p>
+      <div id="products"></div>
+    </section>
+    <section aria-labelledby="h-ex">
+      <h2 id="h-ex">Wish card</h2>
+      <div id="wish-card"></div>
+    </section>
+    <section aria-labelledby="h-ar">
+      <h2 id="h-ar">Delivery areas</h2>
+      <p>If a postcode is not here, the customer sees "we will confirm on WhatsApp".</p>
+      <div id="areas"></div>
+      <button type="button" class="quiet" id="add-area">Add an area</button>
+    </section>
+    <section aria-labelledby="h-cl">
+      <h2 id="h-cl">Closed days</h2>
+      <ul id="closed"></ul>
+      <div class="row"><label>Day <input id="closed-day" type="date"></label><button type="button" class="quiet" id="add-closed">Add closed day</button></div>
+    </section>
+    <section aria-labelledby="h-pw">
+      <h2 id="h-pw">Change password</h2>
+      <form id="password">
+        <label>Current password <input type="password" name="current" autocomplete="current-password" required></label>
+        <label>New password, at least 6 letters or numbers <input type="password" name="next" autocomplete="new-password" minlength="6" maxlength="200" required></label>
+        <button class="quiet">Change password</button>
+        <p class="hint">Changing it signs out every other phone and computer.</p>
+      </form>
+    </section>
+  </main>
+  <div id="bar" role="status"><p id="message">Loading...</p><button type="button" id="reload" hidden>Load latest</button><button type="button" id="save" hidden>Save changes</button></div>
+</body>
+</html>

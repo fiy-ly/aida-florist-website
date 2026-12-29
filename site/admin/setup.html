@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+  <title>Choose a password</title><link rel="stylesheet" href="admin.css"><script type="module" src="door.js"></script>
+</head>
+<body class="door">
+  <main>
+    <h1>Choose your password</h1>
+    <p>Use at least 6 letters or numbers. Don't use a password you have on another website.</p>
+    <form data-action="api/setup">
+      <label>New password <input type="password" name="password" autocomplete="new-password" minlength="6" maxlength="200" required autofocus></label>
+      <label>Type it again <input type="password" name="again" autocomplete="new-password" required></label>
+      <p class="problem" role="alert"></p>
+      <button>Save password</button>
+    </form>
+  </main>
+</body>
+</html>
